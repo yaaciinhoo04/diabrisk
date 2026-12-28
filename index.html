@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiabRisk · Diabetes Risk Estimator</title>
+<link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='icon.svg') }}">
+<meta name="theme-color" content="#087F8C">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Noto+Sans:wght@400;500&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <b class="logo">Diab<span>Risk</span><small>Yacine Belasri</small></b>
+  <nav><a href="#home" data-t="home"></a><a href="#about" data-t="about"></a></nav>
+  <div class="seg" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button><button type="button" data-l="ar">ع</button></div>
+  <button id="theme" type="button" aria-label="Light / Dark">◐</button>
+</header>
+<main>
+
+  <section id="home" class="view">
+    <h1><span data-t="h1a"></span> <em data-t="h1b"></em> <span data-t="h1c"></span></h1>
+    <p data-t="intro"></p>
+    <p class="sign"><span data-t="madeby"></span> <b>Yacine Belasri</b></p>
+    <div class="grid">
+      <form class="card" action="{{ url_for('predict') }}" method="post" novalidate>
+        <h2 data-t="measure"></h2>
+        <div class="fields">
+        {% for name, label, low, high, step, example in fields %}
+          <label><span data-t="{{ name }}"></span>
+            <input type="number" dir="ltr" name="{{ name }}" min="{{ low }}" max="{{ high }}" step="{{ step }}" placeholder="{{ example }}" required>
+            <small class="err" aria-live="polite"></small>
+          </label>
+        {% endfor %}
+        </div>
+        <button class="primary" data-t="go"></button>
+        <button class="link" type="button" id="sample" data-t="sample"></button>
+      </form>
+      <div class="card result" aria-live="polite" data-state="empty">
+        <h2 data-t="result"></h2>
+        <div class="dial">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle id="arc" cx="60" cy="60" r="52" pathLength="100"/></svg>
+          <b id="score" dir="ltr">–</b>
+        </div>
+        <strong id="status"></strong>
+        <p data-t="disclaimer"></p>
+        <button class="link" type="button" id="again" data-t="again"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="view">
+    <div class="hero card">
+      <div><span class="badge" data-t="project"></span><h1 data-t="about"></h1><p data-t="aboutText"></p></div>
+      <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 100C25 78 14 58 18 42c5-20 31-24 42-6 11-18 37-14 42 6 4 16-7 36-42 58z"/><path class="pulse" pathLength="1" d="M16 62h26l8-16 12 32 9-22 5 6h28"/></svg>
+    </div>
+    <h2 data-t="arch"></h2><div class="steps"><div class="card"><i>1</i><h3 data-t="s1"></h3><p data-t="d1"></p></div><div class="card"><i>2</i><h3 data-t="s2"></h3><p data-t="d2"></p></div><div class="card"><i>3</i><h3 data-t="s3"></h3><p data-t="d3"></p></div><div class="card"><i>4</i><h3 data-t="s4"></h3><p data-t="d4"></p></div><div class="card"><i>5</i><h3 data-t="s5"></h3><p data-t="d5"></p></div><div class="card"><i>6</i><h3 data-t="s6"></h3><p data-t="d6"></p></div></div>
+    <h2 data-t="perf"></h2><p id="split"></p><dl class="stats" id="metrics"></dl>
+    <div class="two">
+      <div class="card"><h2 data-t="scatter"></h2><p data-t="scatterNote"></p><svg id="dots" viewBox="0 0 320 250" role="img"></svg></div>
+      <div class="card"><h2 data-t="cm"></h2><div id="cm"></div><p data-t="cmNote"></p></div>
+    </div>
+    <div class="card"><h2 data-t="imp"></h2><div id="imp"></div><p data-t="impNote"></p></div>
+    <div class="card"><h2 data-t="limits"></h2><p data-t="limitText"></p></div>
+    <div class="card dev"><b>YB</b><div><small data-t="by"></small><h2>Yacine Belasri</h2><p data-t="work"></p></div></div>
+  </section>
+  <footer data-t="credit"></footer>
+</main>
+<script>const E={{ ev|tojson }};</script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
